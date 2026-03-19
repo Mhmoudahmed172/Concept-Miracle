@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 – الصفحة غير موجودة | Concept Miracle</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(160deg, #faf8ff, #f0ebff 50%, #e8f4ff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: rtl;
+            color: #1e1b2e;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 24px;
+            max-width: 600px;
+        }
+
+        .icon-wrap {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #6c3fc5, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            margin: 0 auto 32px;
+            box-shadow: 0 0 60px rgba(108, 63, 197, 0.35);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(108, 63, 197, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 80px rgba(108, 63, 197, 0.5);
+            }
+        }
+
+        .num {
+            font-size: 7rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #6c3fc5, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #7c7a8e;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #6c3fc5, #8b5cf6);
+            color: #fff;
+            border-radius: 99px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(108, 63, 197, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(108, 63, 197, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="icon-wrap"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="num">404</div>
+        <h1>الصفحة غير موجودة</h1>
+        <p>عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها.<br />تأكد من الرابط أو عُد إلى الصفحة الرئيسية.</p>
+        <a href="index.html" class="btn">
+            <i class="fa-solid fa-house"></i>
+            العودة للصفحة الرئيسية
+        </a>
+    </div>
+</body>
+
+</html>
