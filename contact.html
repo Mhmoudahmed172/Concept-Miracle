@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا | Concept Miracle – احجز استشارتك الرقمية</title>
+  <meta name="description" content="تواصل مع فريق Concept Miracle لتصميم وتطوير متجرك الإلكتروني أو موقعك أو هويتك البصرية. احجز استشارتك المجانية الآن." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+
+  <style>
+    .contact-form-wrap {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      backdrop-filter: blur(20px);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-pink);
+      background: rgba(183, 37, 107, 0.08);
+      box-shadow: 0 0 15px rgba(183, 37, 107, 0.2);
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo-light.svg" alt="Concept Miracle Logo" width="180" height="48" />
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="about.html" class="nav-link">من نحن</a>
+        <a href="services/index.html" class="nav-link">خدماتنا</a>
+        <a href="portfolio/index.html" class="nav-link">أعمالنا</a>
+        <a href="sectors/index.html" class="nav-link">القطاعات</a>
+        <a href="contact.html" class="nav-link active">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary">
+          <span>ابدأ مشروعك الآن</span>
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="min-height: 45vh; padding-top: 10rem; padding-bottom: 3rem;">
+    <div class="hero-glow-1"></div>
+    <div class="container">
+      <div class="section-header reveal-on-scroll">
+        <div class="badge-pill">نحن هنا لمساعدتك</div>
+        <h1 class="title-hero" style="margin-top: 1rem;">ابدأ رحلة <span class="text-accent-gradient">نجاحك معنا</span></h1>
+        <p class="subtitle-section">يسعدنا مناقشة تفاصيل مشروعك والإجابة عن جميع استفساراتك لتقديم أفضل حل رقمي يناسب طموحاتك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form & Info Section -->
+  <section style="padding: 3rem 0 6rem 0;">
+    <div class="container">
+      <div class="hero-grid" style="align-items: start;">
+        <!-- Info Cards -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;" class="reveal-on-scroll">
+          <div class="glass-card">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+              <div class="service-icon-wrap"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <h4>محادثة واتساب مباشرة</h4>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">استجابة سريعة خلال دقائق</p>
+              </div>
+            </div>
+            <a href="https://wa.me/?text=مرحباً%20Concept%20Miracle%2C%20أود%20الاستفسار%20عن%20خدماتكم" target="_blank" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+              <span>ابدأ المحادثة الآن</span>
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+
+          <div class="glass-card">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+              <div class="service-icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4>البريد الإلكتروني الرسمي</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">info@conceptmiracle.com</p>
+              </div>
+            </div>
+            <p style="color: var(--text-dim); font-size: 0.85rem;">يسعدنا تلقي طلبات عروض الأسعار والدراسات على البريد الإلكتروني.</p>
+          </div>
+
+          <div class="glass-card">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="service-icon-wrap"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h4>التغطية والنطاق الجغرافي</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">فلسطين | السعودية | الإمارات | الخليج العربي</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Wrap -->
+        <div class="contact-form-wrap reveal-on-scroll">
+          <h2 style="font-size: 1.75rem; margin-bottom: 1.5rem;">طلب استشارة أو مشروع جديد</h2>
+          
+          <form id="contactForm" onsubmit="event.preventDefault(); alert('تم استلام طلبك بنجاح! سيتواصل معك فريق Concept Miracle خلال أقل من 24 ساعة.');">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+              <div class="form-group">
+                <label for="name">الاسم الكامل *</label>
+                <input type="text" id="name" class="form-control" placeholder="أدخل اسمك الكريم" required />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">رقم الهاتف / الواتساب *</label>
+                <input type="tel" id="phone" class="form-control" placeholder="+970 / +966..." required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">البريد الإلكتروني *</label>
+              <input type="email" id="email" class="form-control" placeholder="name@domain.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="service">الخدمة المطلوبة *</label>
+              <select id="service" class="form-control" required style="background: #190A28;">
+                <option value="ecommerce">تصميم متجر إلكتروني (سلة، زد، شوبيفاي)</option>
+                <option value="web">تصميم وتطوير موقع إلكتروني</option>
+                <option value="branding">الشعارات والهوية البصرية</option>
+                <option value="social">تصميم وتسويق السوشيال ميديا</option>
+                <option value="support">إدارة خدمة العملاء</option>
+                <option value="photography">التصوير الدعائي للمنتجات</option>
+                <option value="mobile">تصميم واجهات تطبيق جوال</option>
+                <option value="other">خدمات أخرى</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">تفاصيل المشروع *</label>
+              <textarea id="message" class="form-control" placeholder="اشرح لنا طبيعة مشروعك، أهدافك، والجدول الزمني المتوقع..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.1rem;">
+              <span>إرسال الطلب الآن</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border: none; padding-top: 0;">
+        <p>© 2026 Concept Miracle. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,333 +1,210 @@
 /**
- * Concept Miracle – Main JavaScript
- * Modern Arabic RTL Company Profile
+ * Concept Miracle – Main JavaScript Engine
  */
 
-// ── Page Loader ────────────────────────────────────────────────
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.querySelector('.page-loader')?.classList.add('loaded');
-  }, 600);
+document.addEventListener('DOMContentLoaded', () => {
+  initHeaderScroll();
+  initMobileMenu();
+  initScrollReveals();
+  initCounters();
+  initPortfolioFilters();
+  initFAQAccordion();
+  initSmoothScroll();
 });
 
-// ── Navbar Scroll & Mobile Menu ────────────────────────────────
-const navbar = document.getElementById('navbar');
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
+/* Sticky Header on Scroll */
+function initHeaderScroll() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
 
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar?.classList.add('scrolled');
-    backToTop?.classList.add('visible');
-  } else {
-    navbar?.classList.remove('scrolled');
-    backToTop?.classList.remove('visible');
-  }
-});
-
-navToggle?.addEventListener('click', () => {
-  navMenu?.classList.toggle('open');
-  document.body.style.overflow = navMenu?.classList.contains('open') ? 'hidden' : '';
-});
-
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    navMenu?.classList.remove('open');
-    document.body.style.overflow = '';
-  });
-});
-
-// ── Back to Top ────────────────────────────────────────────────
-const backToTop = document.getElementById('backToTop');
-backToTop?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-// ── Active Nav on Scroll ───────────────────────────────────────
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
-
-function updateActiveNav() {
-  let current = '';
-  sections.forEach(section => {
-    const sectionTop = section.getBoundingClientRect().top;
-    if (sectionTop <= 100) {
-      current = `#${section.id}`;
-    }
-  });
-
-  navLinks.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === current);
-  });
-}
-
-window.addEventListener('scroll', updateActiveNav, { passive: true });
-
-// ── Network Canvas Animation ────────────────────────────────────
-function initNetworkCanvas() {
-  const canvas = document.getElementById('networkCanvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let animFrame;
-  let nodes = [];
-  let mouse = { x: null, y: null };
-
-  function resize() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    createNodes();
-  }
-
-  function createNodes() {
-    const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 18000));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: Math.random() * 2.5 + 1,
-      alpha: Math.random() * 0.5 + 0.3,
-    }));
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    nodes.forEach(node => {
-      node.x += node.vx;
-      node.y += node.vy;
-
-      if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
-      if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
-
-      // Draw node
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(108, 63, 197, ${node.alpha})`;
-      ctx.fill();
-    });
-
-    // Draw connections
-    const maxDist = 140;
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.3;
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.strokeStyle = `rgba(108, 63, 197, ${alpha})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-
-      // Mouse interaction
-      if (mouse.x && mouse.y) {
-        const dx = nodes[i].x - mouse.x;
-        const dy = nodes[i].y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 150) {
-          const alpha = (1 - dist / 150) * 0.5;
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-
-    animFrame = requestAnimationFrame(draw);
-  }
-
-  canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  });
-
-  canvas.addEventListener('mouseleave', () => {
-    mouse = { x: null, y: null };
-  });
-
-  resize();
-  draw();
-  window.addEventListener('resize', resize);
-}
-
-// ── AOS – Animate on Scroll ─────────────────────────────────────
-function initAOS() {
-  const elements = document.querySelectorAll('[data-aos]');
-  if (!elements.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const delay = parseInt(entry.target.dataset.aosDelay || 0);
-        setTimeout(() => {
-          entry.target.classList.add('aos-animate');
-        }, delay);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  elements.forEach(el => observer.observe(el));
-}
-
-// ── Animated Counters ───────────────────────────────────────────
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target);
-  const suffix = el.dataset.suffix || '';
-  const duration = 2200;
-  const startTime = performance.now();
-
-  function update(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    // Ease out
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const current = Math.floor(eased * target);
-    el.textContent = current + suffix;
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
+  const handleScroll = () => {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
     } else {
-      el.textContent = target + suffix;
+      header.classList.remove('scrolled');
     }
-  }
+  };
 
-  requestAnimationFrame(update);
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
 }
 
-function initCounters() {
-  const counters = document.querySelectorAll('[data-counter]');
-  if (!counters.length) return;
+/* Mobile Menu Drawer */
+function initMobileMenu() {
+  const toggleBtn = document.getElementById('mobileToggle');
+  const navMenu = document.getElementById('navMenu');
 
-  const observer = new IntersectionObserver((entries) => {
+  if (!toggleBtn || !navMenu) return;
+
+  toggleBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    const icon = toggleBtn.querySelector('i');
+    if (icon) {
+      if (navMenu.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+  });
+
+  // Close menu when clicking outside or link
+  document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target) && navMenu.classList.contains('active')) {
+      navMenu.classList.remove('active');
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+  });
+}
+
+/* IntersectionObserver Scroll Reveals */
+function initScrollReveals() {
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  if (!revealElements.length) return;
+
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  revealElements.forEach(el => observer.observe(el));
+}
+
+/* Counter Animations */
+function initCounters() {
+  const counterElements = document.querySelectorAll('[data-counter]');
+  if (!counterElements.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-target') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 2000;
+        const start = 0;
+        const startTime = performance.now();
+
+        const updateCounter = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out expo
+          const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const current = Math.floor(easeProgress * (target - start) + start);
+          
+          el.textContent = current + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            el.textContent = target + suffix;
+          }
+        };
+
+        requestAnimationFrame(updateCounter);
+        obs.unobserve(el);
       }
     });
   }, { threshold: 0.5 });
 
-  counters.forEach(el => observer.observe(el));
+  counterElements.forEach(el => observer.observe(el));
 }
 
-// ── Services Tabs ───────────────────────────────────────────────
-function initServicesTabs() {
-  const buttons = document.querySelectorAll('.service-tab-btn');
-  const categories = document.querySelectorAll('.service-category');
+/* Portfolio Category Filter */
+function initPortfolioFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.case-study-card');
 
-  buttons.forEach(btn => {
+  if (!filterBtns.length || !cards.length) return;
+
+  filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.target;
-
-      buttons.forEach(b => b.classList.remove('active'));
-      categories.forEach(c => c.classList.remove('active'));
-
+      // Remove active from all
+      filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById(target)?.classList.add('active');
+
+      const filterVal = btn.getAttribute('data-filter');
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filterVal === 'all' || category === filterVal) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 300);
+        }
+      });
     });
   });
 }
 
-// ── Contact Form ────────────────────────────────────────────────
-function initContactForm() {
-  const form = document.getElementById('contactForm');
-  if (!form) return;
+/* FAQ Accordion */
+function initFAQAccordion() {
+  const faqItems = document.querySelectorAll('.faq-item');
+  if (!faqItems.length) return;
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const submitBtn = form.querySelector('[type="submit"]');
-    const originalText = submitBtn.innerHTML;
+  faqItems.forEach(item => {
+    const questionBtn = item.querySelector('.faq-question');
+    if (!questionBtn) return;
 
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
+    questionBtn.addEventListener('click', () => {
+      const isActive = item.classList.contains('active');
 
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch('includes/contact-handler.php', {
-        method: 'POST',
-        body: formData
+      // Close all other FAQs
+      faqItems.forEach(otherItem => {
+        otherItem.classList.remove('active');
       });
 
-      const result = await response.json();
-
-      if (result.success) {
-        showToast('✅ تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
-        form.reset();
-        document.getElementById('formSuccess')?.style.setProperty('display', 'block');
-        setTimeout(() => {
-          document.getElementById('formSuccess')?.style.setProperty('display', 'none');
-        }, 5000);
-      } else {
-        showToast('❌ ' + (result.message || 'حدث خطأ، يرجى المحاولة مرة أخرى'));
+      if (!isActive) {
+        item.classList.add('active');
       }
-    } catch (err) {
-      showToast('❌ حدث خطأ في الاتصال. يرجى المحاولة لاحقاً');
-    }
-
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalText;
+    });
   });
 }
 
-// ── Toast Notification ──────────────────────────────────────────
-function showToast(message, duration = 4000) {
-  let toast = document.getElementById('toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'toast';
-    toast.className = 'toast';
-    document.body.appendChild(toast);
-  }
+/* Smooth Scrolling for internal anchors */
+function initSmoothScroll() {
+  const anchors = document.querySelectorAll('a[href^="#"]');
 
-  toast.textContent = message;
-  toast.classList.add('show');
+  anchors.forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
 
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, duration);
-}
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
+        e.preventDefault();
+        const headerOffset = 80;
+        const elementPosition = targetEl.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-// ── Smooth Scroll for Anchor Links ──────────────────────────────
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', e => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
-
-// ── Process Step Hover Animation ────────────────────────────────
-function initProcessTimeline() {
-  const steps = document.querySelectorAll('.process-step');
-  steps.forEach((step, i) => {
-    step.style.setProperty('--step-delay', `${i * 0.1}s`);
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    });
   });
 }
-
-// ── Initialize ──────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  initNetworkCanvas();
-  initAOS();
-  initCounters();
-  initServicesTabs();
-  initContactForm();
-  initProcessTimeline();
-});
