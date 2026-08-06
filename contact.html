@@ -36,19 +36,19 @@
     .form-control {
       width: 100%;
       padding: 0.9rem 1.25rem;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      color: #FFF;
+      color: var(--text-main);
       font-family: inherit;
       font-size: 0.95rem;
       transition: all var(--transition-fast);
     }
     .form-control:focus {
       outline: none;
-      border-color: var(--brand-pink);
-      background: rgba(183, 37, 107, 0.08);
-      box-shadow: 0 0 15px rgba(183, 37, 107, 0.2);
+      border-color: var(--brand-secondary);
+      background: rgba(255, 255, 255, 1);
+      box-shadow: 0 0 0 3px rgba(181, 42, 121, 0.12);
     }
     textarea.form-control {
       resize: vertical;
@@ -62,7 +62,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo">
-        <img src="assets/images/logo-light.svg" alt="Concept Miracle Logo" width="180" height="48" />
+        <img src="assets/images/logo01.png" alt="Concept Miracle Logo" width="180" height="48" />
       </a>
 
       <nav class="nav-menu" id="navMenu">
@@ -112,7 +112,7 @@
                 <p style="color: var(--text-dim); font-size: 0.85rem;">استجابة سريعة خلال دقائق</p>
               </div>
             </div>
-            <a href="https://wa.me/?text=مرحباً%20Concept%20Miracle%2C%20أود%20الاستفسار%20عن%20خدماتكم" target="_blank" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+            <a href="https://wa.me/970567429306" target="_blank" class="btn btn-secondary" style="width: 100%; justify-content: center;">
               <span>ابدأ المحادثة الآن</span>
               <i class="fa-brands fa-whatsapp"></i>
             </a>
@@ -123,7 +123,7 @@
               <div class="service-icon-wrap"><i class="fa-solid fa-envelope"></i></div>
               <div>
                 <h4>البريد الإلكتروني الرسمي</h4>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">info@conceptmiracle.com</p>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">conceptmiracle2026.co@gmail.com</p>
               </div>
             </div>
             <p style="color: var(--text-dim); font-size: 0.85rem;">يسعدنا تلقي طلبات عروض الأسعار والدراسات على البريد الإلكتروني.</p>
@@ -164,7 +164,7 @@
 
             <div class="form-group">
               <label for="service">الخدمة المطلوبة *</label>
-              <select id="service" class="form-control" required style="background: #190A28;">
+              <select id="service" class="form-control" required>
                 <option value="ecommerce">تصميم متجر إلكتروني (سلة، زد، شوبيفاي)</option>
                 <option value="web">تصميم وتطوير موقع إلكتروني</option>
                 <option value="branding">الشعارات والهوية البصرية</option>
